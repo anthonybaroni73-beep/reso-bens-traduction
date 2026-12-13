@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d2b">
+  <meta name="description" content="RESO BENS TRADUCTION — traduction et messagerie.">
+  <title>RESO BENS TRADUCTION</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Accueil">
+        <span class="brand-mark">RB</span>
+        <span><strong>RESO BENS</strong><small>TRADUCTION</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="connection-label" class="connection"><i></i> Espace local</span>
+        <button id="profile-button" class="profile-button" type="button" title="Profil"><span id="avatar">U</span><span id="profile-name">Invité</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="welcome-panel">
+          <div class="eyebrow">COMMUNIQUER SANS FRONTIÈRES</div>
+          <h1>Les langues<br><em>nous rapprochent.</em></h1>
+          <p>Traduisez vos messages, dictez votre texte et échangez simplement avec vos contacts.</p>
+          <div class="welcome-points">
+            <span>✦ Traduction multilingue</span><span>✦ Dictée vocale</span><span>✦ Messagerie privée sur cet appareil</span>
+          </div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs"><button id="login-tab" class="active" type="button">Connexion</button><button id="register-tab" type="button">Créer un profil</button></div>
+          <form id="auth-form">
+            <h2 id="auth-title">Bienvenue</h2>
+            <p id="auth-subtitle" class="muted">Connectez-vous à votre espace local.</p>
+            <label id="name-field" class="field hidden">Nom affiché<input id="auth-name" autocomplete="name" placeholder="Votre nom"></label>
+            <label class="field">Adresse e-mail<input id="auth-email" type="email" autocomplete="email" required placeholder="vous@exemple.fr"></label>
+            <label class="field">Mot de passe<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="6 caractères minimum"></label>
+            <button class="primary full" type="submit" id="auth-submit">Se connecter <span>→</span></button>
+            <p id="auth-error" class="form-message" role="alert"></p>
+          </form>
+          <p class="local-note">Les profils et conversations de cette version sont conservés dans le navigateur de cet appareil. Ce n'est pas une authentification cloud.</p>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace hidden">
+        <aside class="sidebar">
+          <div class="side-label">ESPACE DE TRAVAIL</div>
+          <button class="nav-item active" data-view="translate" type="button"><span>⇄</span> Traduction écrite & orale</button>
+          <button class="nav-item" data-view="conversation" type="button"><span>▣</span> Conversation simultanée</button>
+          <button class="nav-item" data-view="group" type="button"><span>♧</span> Groupe multilingue</button>
+          <button class="nav-item" data-view="messages" type="button"><span>▤</span> Historique / Messages <b id="message-count" class="count hidden">0</b></button>
+          <button class="nav-item" data-view="admin" type="button"><span>♜</span> Administration</button>
+          <div class="sidebar-bottom">
+            <div class="mini-profile"><span id="side-avatar" class="avatar">U</span><span><strong id="side-name">Utilisateur</strong><small id="side-email">Espace local</small></span></div>
+            <button id="logout-button" class="logout" type="button">Se déconnecter</button>
+          </div>
+        </aside>
+
+        <section id="translate-view" class="content-view">
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-icon">♧</span><div><strong id="registered-count">0</strong><small>Personnes inscrites sur cet appareil</small></div></article>
+            <article class="stat-card online"><span class="stat-icon">●</span><div><strong id="online-count">1</strong><small>Session active sur cet appareil</small></div></article>
+          </div>
+          <div class="page-heading"><div><div class="eyebrow">OUTIL DE COMMUNICATION</div><h1>Traduction</h1><p class="muted">Écrivez ou dictez votre texte, puis traduisez-le.</p></div><span class="pill">15 langues</span></div>
+          <div class="translator-card">
+            <div class="language-row">
+              <label class="language-select"><span>LANGUE SOURCE</span><select id="source-language"></select></label>
+              <button id="swap-languages" class="swap-button" type="button" title="Inverser les langues">⇄</button>
+              <label class="language-select"><span>LANGUE CIBLE</span><select id="target-language"></select></label>
+            </div>
+            <div class="translation-columns">
+              <div class="text-panel">
+                <div class="panel-top"><span>Votre texte</span><span id="source-count">0 / 5000</span></div>
+                <textarea id="source-text" maxlength="5000" placeholder="Saisissez le texte à traduire…"></textarea>
+                <div class="panel-actions"><button id="mic-button" class="tool-button" type="button">🎙 Dicter</button><button id="clear-button" class="tool-button" type="button">Effacer</button></div>
+              </div>
+              <div class="text-panel result-panel">
+                <div class="panel-top"><span>Traduction</span><span id="translation-status">Prête</span></div>
+                <div id="translated-text" class="translated-text" aria-live="polite">Votre traduction apparaîtra ici.</div>
+                <div class="panel-actions"><button id="speak-button" class="tool-button" type="button">🔊 Écouter</button><button id="copy-button" class="tool-button" type="button">Copier</button></div>
+              </div>
+            </div>
+            <div class="translator-footer"><span id="service-note">Traduction en ligne via MyMemory.</span><button id="translate-button" class="primary" type="button">Traduire maintenant <span>→</span></button></div>
+            <p id="translate-error" class="form-message" role="alert"></p>
+          </div>
+          <div class="info-strip"><span class="info-icon">i</span><p>La traduction nécessite une connexion Internet. La dictée vocale dépend de la prise en charge du navigateur et de l'autorisation du microphone.</p></div>
+        </section>
+
+        <section id="messages-view" class="content-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ÉCHANGES</div><h1>Messages</h1><p class="muted">Conversations enregistrées sur cet appareil.</p></div><button id="new-chat-button" class="primary" type="button">＋ Nouvelle conversation</button></div>
+          <div class="messaging-card">
+            <div id="chat-list" class="chat-list"><div class="empty-state"><div class="empty-icon">✉</div><strong>Aucune conversation</strong><p>Créez une conversation locale pour commencer.</p></div></div>
+            <div id="chat-area" class="chat-area">
+              <div class="empty-chat"><div class="empty-icon">☏</div><h2>Vos échanges</h2><p>Sélectionnez une conversation ou créez-en une nouvelle.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="conversation-view" class="content-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ÉCHANGE EN DIRECT</div><h1>Conversation simultanée</h1><p class="muted">Deux personnes échangent chacune dans leur langue.</p></div><span class="pill">Module à connecter</span></div>
+          <div class="feature-card"><div class="feature-title"><span class="feature-symbol">◉</span><div><h2>Créer une conversation</h2><p class="muted">Choisissez les langues des deux participants.</p></div></div>
+            <div class="language-row"><label class="language-select"><span>VOTRE LANGUE</span><select id="conversation-language-a"></select></label><span class="swap-button">⇄</span><label class="language-select"><span>LANGUE DU CONTACT</span><select id="conversation-language-b"></select></label></div>
+            <div class="conversation-preview"><div class="bubble mine">Bonjour, comment allez-vous ?<small>Votre langue</small></div><div class="bubble theirs">Hello, how are you?<small>Traduction</small></div></div>
+            <p class="notice">L'interface est préparée. La conversation réellement partagée en direct nécessite un serveur et un service temps réel.</p><button class="primary" type="button" disabled>Créer une salle — serveur à intégrer</button></div>
+        </section>
+
+        <section id="group-view" class="content-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ÉCHANGES MULTILINGUES</div><h1>Groupe multilingue</h1><p class="muted">Chaque membre choisit la langue dans laquelle il souhaite recevoir les échanges.</p></div><span class="pill">Module à connecter</span></div>
+          <div class="feature-card"><div class="feature-title"><span class="feature-symbol">♧</span><div><h2>Créer ou rejoindre un groupe</h2><p class="muted">Les participants auront leur propre langue de réception.</p></div></div>
+            <label class="field">Nom du groupe<input id="group-name" placeholder="Ex. Réunion internationale"></label><label class="language-select"><span>VOTRE LANGUE DE RÉCEPTION</span><select id="group-language"></select></label>
+            <div class="group-preview"><span>🇫🇷 Français</span><span>🇬🇧 English</span><span>🇪🇸 Español</span><span>+ chaque membre choisit sa langue</span></div>
+            <p class="notice">Le chat vocal/écrit de groupe et la diffusion des traductions à tous les membres nécessitent un backend partagé.</p><button class="primary" type="button" disabled>Créer le groupe — serveur à intégrer</button></div>
+        </section>
+
+        <section id="admin-view" class="content-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ESPACE DE GESTION</div><h1>Administration</h1><p class="muted">Aperçu de l'espace administrateur prévu.</p></div><span class="pill">Démo visuelle</span></div>
+          <div class="stat-grid"><article class="stat-card"><span class="stat-icon">♧</span><div><strong id="admin-registered-count">0</strong><small>Comptes locaux enregistrés</small></div></article><article class="stat-card online"><span class="stat-icon">●</span><div><strong id="admin-online-count">1</strong><small>Session active dans ce navigateur</small></div></article></div>
+          <div class="admin-grid"><article class="feature-card"><h2>Gestion des utilisateurs</h2><p class="muted">Comptes enregistrés sur cet appareil.</p><div id="admin-user-list" class="admin-user-list"></div></article><article class="feature-card"><h2>Sécurité et paramètres</h2><p class="muted">Les rôles, permissions et journaux devront être contrôlés côté serveur.</p><div class="security-line">✓ Interface d'administration préparée</div><div class="security-line">✓ Gestion des langues à connecter</div><div class="security-line">✓ Journal d'activité à connecter</div></article></div>
+          <p class="notice warning">Important : cet espace est une maquette locale, pas un accès administrateur sécurisé. Ne l'utilisez pas pour gérer de vrais comptes avant l'ajout d'une authentification serveur et de permissions.</p>
+        </section>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> RESO BENS TRADUCTION</span><span>Version Web · Données locales</span></footer>
+  </div>
+
+  <dialog id="new-chat-dialog" class="modal">
+    <form method="dialog" id="new-chat-form">
+      <div class="modal-heading"><div><div class="eyebrow">MESSAGERIE LOCALE</div><h2>Nouvelle conversation</h2></div><button class="close-button" value="cancel" aria-label="Fermer">×</button></div>
+      <label class="field">Nom du contact<input id="contact-name" required maxlength="60" placeholder="Ex. Marie"></label>
+      <label class="field">Sujet (facultatif)<input id="chat-subject" maxlength="80" placeholder="Ex. Organisation du rendez-vous"></label>
+      <div class="modal-actions"><button class="secondary" value="cancel">Annuler</button><button id="create-chat-button" class="primary" value="default">Créer</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
